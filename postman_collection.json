@@ -1,0 +1,45 @@
+{
+  "info": { "name": "ProjectMgr API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/register","host":["{{base}}"],"path":["api","register"]},
+      "body":{"mode":"raw","raw":"{\"name\":\"A\",\"email\":\"a@a.com\",\"password\":\"secret12\"}"}
+    }},
+    { "name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/login","host":["{{base}}"],"path":["api","login"]},
+      "body":{"mode":"raw","raw":"{\"email\":\"a@a.com\",\"password\":\"secret12\"}"}
+    }},
+    { "name":"Me","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+      "url":{"raw":"{{base}}/api/me","host":["{{base}}"],"path":["api","me"]}
+    }},
+    { "name":"Projects Index","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+      "url":{"raw":"{{base}}/api/projects","host":["{{base}}"],"path":["api","projects"]}
+    }},
+    { "name":"Create Project (admin)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/projects","host":["{{base}}"],"path":["api","projects"]},
+      "body":{"mode":"raw","raw":"{\"title\":\"Proj 1\"}"}
+    }},
+    { "name":"Project Tasks","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+      "url":{"raw":"{{base}}/api/projects/1/tasks","host":["{{base}}"],"path":["api","projects","1","tasks"]}
+    }},
+    { "name":"Create Task (manager)","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/projects/1/tasks","host":["{{base}}"],"path":["api","projects","1","tasks"]},
+      "body":{"mode":"raw","raw":"{\"title\":\"Task A\",\"assigned_to\":2}"}
+    }},
+    { "name":"Update Task (manager/assignee)","request":{"method":"PUT","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/tasks/1","host":["{{base}}"],"path":["api","tasks","1"]},
+      "body":{"mode":"raw","raw":"{\"status\":\"in-progress\"}"}
+    }},
+    { "name":"Add Comment","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],
+      "url":{"raw":"{{base}}/api/tasks/1/comments","host":["{{base}}"],"path":["api","tasks","1","comments"]},
+      "body":{"mode":"raw","raw":"{\"body\":\"Looks good\"}"}
+    }},
+    { "name":"List Comments","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],
+      "url":{"raw":"{{base}}/api/tasks/1/comments","host":["{{base}}"],"path":["api","tasks","1","comments"]}
+    }}
+  ],
+  "variable":[
+    {"key":"base","value":"http://localhost"},
+    {"key":"token","value":""}
+  ]
+}
